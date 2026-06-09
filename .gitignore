@@ -1,36 +1,55 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
-/node_modules
-/.pnp
-.pnp.js
+pos-frontend/node_modules
+pos-backend/node_modules
+pos-frontend/.pnp
+pos-frontend/.pnp.js
+pos-backend/.pnp
+pos-backend/.pnp.js
 
 # testing
-/coverage
+pos-frontend/coverage
+pos-backend/coverage
 
 # next.js
-/.next/
-/out/
+pos-frontend/.next/
+pos-frontend/out/
+pos-backend/.next/
+pos-backend/out/
 
 # production
-/build
+pos-frontend/build
+pos-backend/build
 
 # misc
-.DS_Store
-*.pem
+pos-frontend/.DS_Store
+pos-frontend/*.pem
+pos-backend/.DS_Store
+pos-backend/*.pem
 
 # debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+pos-frontend/npm-debug.log*
+pos-frontend/yarn-debug.log*
+pos-frontend/yarn-error.log*
+pos-backend/npm-debug.log*
+pos-backend/yarn-debug.log*
+pos-backend/yarn-error.log*
 
 # local env files
-.env*.local
-.env
+pos-frontend/.env*.local
+pos-frontend/.env
+pos-backend/.env*.local
+pos-backend/.env
 
 # vercel
-.vercel
+pos-frontend/.vercel
+pos-backend/.vercel
 
 # typescript
-*.tsbuildinfo
-next-env.d.ts
+pos-frontend/*.tsbuildinfo
+pos-backend/*.tsbuildinfo
+pos-frontend/next-env.d.ts
+pos-backend/nest-env.d.ts
+
+pos-backend/dist/*

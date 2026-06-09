@@ -1,0 +1,34 @@
+info:
+  name: orders/merchant
+  type: http
+  seq: 23
+
+http:
+  method: GET
+  url: "{{base_url}}/orders/merchant"
+  params:
+    - name: sku
+      value: ""
+      type: query
+      disabled: true
+    - name: status
+      value: ""
+      type: query
+      disabled: true
+    - name: startDate
+      value: ""
+      type: query
+      disabled: true
+    - name: endDate
+      value: ""
+      type: query
+      disabled: true
+  auth:
+    type: bearer
+    token: "{{jwt_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

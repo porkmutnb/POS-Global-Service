@@ -1,0 +1,39 @@
+services:
+  backend:
+    build:
+      context: ./pos-backend
+      dockerfile: Dockerfile
+    container_name: pos-backend
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      DATABASE_URL: postgresql://chermew:P@ssw0rd@host.docker.internal:5432/posglobal?schema=public
+      SUPER_ADMIN_USERNAME: chermew
+      SUPER_ADMIN_PASSWORD: P@ssw0rd
+      SUPER_ADMIN_EMAIL: kmutnbenetpor@gmail.com
+      JWT_SECRET: POSService_Developer
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - pos-network
+
+  frontend:
+    build:
+      context: ./pos-frontend
+      dockerfile: Dockerfile
+      args:
+        - NEXT_PUBLIC_API_URL=http://localhost:3000
+    container_name: pos-frontend
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - pos-network
+
+networks:
+  pos-network:
+    driver: bridge

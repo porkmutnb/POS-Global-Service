@@ -1,0 +1,21 @@
+info:
+  name: orders/:orderId/items (GET)
+  type: http
+  seq: 25
+
+http:
+  method: GET
+  url: "{{base_url}}/orders/:orderId/items"
+  params:
+    - name: orderId
+      value: ed759cad-a846-410d-b120-317c3c2bef07
+      type: path
+  auth:
+    type: bearer
+    token: "{{jwt_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,21 @@
+info:
+  name: :orderId/checkout
+  type: http
+  seq: 10
+
+http:
+  method: POST
+  url: "{{base_url}}/orders//:orderId/checkout"
+  params:
+    - name: orderId
+      value: cda3aca2-8d4f-4017-8c08-89969e357eb0
+      type: path
+  auth:
+    type: bearer
+    token: "{{jwt_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

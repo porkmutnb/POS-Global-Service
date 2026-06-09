@@ -1,0 +1,27 @@
+info:
+  name: customers
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{base_url}}/customers"
+  body:
+    type: json
+    data: |-
+      {
+        "merchantId": "9288e33a-49b4-4e92-80fc-dd604d95b115",
+        "name": "elsa loanly",
+        "phone": "0645555555",
+        "email": null,
+        "isMember": true
+      }
+  auth:
+    type: bearer
+    token: "{{jwt_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

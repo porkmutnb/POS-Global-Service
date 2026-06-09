@@ -1,0 +1,27 @@
+info:
+  name: orders/items/:itemId (Update Qty)
+  type: http
+  seq: 27
+
+http:
+  method: PATCH
+  url: "{{base_url}}/orders/items/:itemId"
+  params:
+    - name: itemId
+      value: 12345678-1234-1234-1234-123456789abc
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "quantity": 3
+      }
+  auth:
+    type: bearer
+    token: "{{jwt_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

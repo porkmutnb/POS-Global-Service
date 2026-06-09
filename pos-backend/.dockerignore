@@ -1,0 +1,11 @@
+node_modules
+.env*
+npm-debug.log
+docker-compose*
+Dockerfile*
+.git
+.gitignore
+.prettierrc
+eslint.config.mjs
+tsconfig.build.json
+README.md

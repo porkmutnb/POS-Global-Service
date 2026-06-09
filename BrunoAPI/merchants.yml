@@ -1,0 +1,25 @@
+info:
+  name: merchants
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{base_url}}/merchants"
+  body:
+    type: json
+    data: |-
+      {
+        "storeName": "ร้านน้องนิวตรอน",
+        "businessType": "ร้านขายของชำ",
+        "taxId": "1212312121"
+      }
+  auth:
+    type: bearer
+    token: "{{jwt_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

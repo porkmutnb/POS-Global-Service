@@ -1,0 +1,31 @@
+info:
+  name: products/:id
+  type: http
+  seq: 20
+
+http:
+  method: PATCH
+  url: "{{base_url}}/products/:productId"
+  params:
+    - name: productId
+      value: 59a2d283-e82b-43e5-8480-20450f79a6a2
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "name": "โอวัลตินสูตรดั้งเดิม 250ml",
+        "unitType": "กล่อง",
+        "basePrice": 8,
+        "salePrice": 18,
+        "wholesalePrice": 13
+      }
+  auth:
+    type: bearer
+    token: "{{jwt_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

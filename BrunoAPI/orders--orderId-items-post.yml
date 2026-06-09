@@ -1,0 +1,28 @@
+info:
+  name: orders/:orderId/items (Add Product)
+  type: http
+  seq: 26
+
+http:
+  method: POST
+  url: "{{base_url}}/orders/:orderId/items"
+  params:
+    - name: orderId
+      value: ed759cad-a846-410d-b120-317c3c2bef07
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "productId": "55b47ea8-5533-4cd9-b041-cdd5cfb96fa7",
+        "quantity": 1
+      }
+  auth:
+    type: bearer
+    token: "{{jwt_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

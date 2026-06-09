@@ -1,0 +1,38 @@
+info:
+  name: login
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{base_url}}/auth/login"
+  body:
+    type: json
+    data: |-
+      {
+        "username": "mewcher",
+        "password": "P@ssw0rd"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        // ดึงข้อมูลจาก Response body ออกมา
+        const data = res.getBody();
+        // ตรวจสอบว่าใน data มี field ชื่อ "token" หรือเปล่า
+        if (data && data.accessToken) {
+          // เซฟค่า token ลงใน environment variable ชื่อ "jwt_token"
+          bru.setEnvVar("jwt_token", data.accessToken);
+          // แอบบอกพี่ปอหน่อยว่าเซฟสำเร็จแล้วนะ (จะขึ้นใน log)
+          console.log("✅ Token saved to environment successfully!");
+        } else {
+          console.log("❌ Could not find token in response.");
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

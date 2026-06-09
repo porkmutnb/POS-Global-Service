@@ -1,0 +1,26 @@
+info:
+  name: orders
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{base_url}}/orders"
+  body:
+    type: json
+    data: |-
+      {
+        "merchantId": "9288e33a-49b4-4e92-80fc-dd604d95b115",
+        "customerId": "e48de87a-45dc-4f47-b732-23c901a9379b",
+        "guestName": null,
+        "guestPhone": null
+      }
+  auth:
+    type: bearer
+    token: "{{jwt_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,23 @@
+info:
+  name: users/labors/merchant/:merchantId
+  type: http
+  seq: 19
+
+http:
+  method: GET
+  url: "{{base_url}}/users/labors/merchant/:merchantId"
+  params:
+    - name: merchantId
+      value: 9288e33a-49b4-4e92-80fc-dd604d95b115
+      type: path
+  body:
+    type: none
+  auth:
+    type: bearer
+    token: "{{jwt_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

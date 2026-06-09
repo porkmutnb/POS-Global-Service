@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+.env*
+npm-debug.log
+docker-compose*
+Dockerfile*
+.git
+.gitignore
+README.md
+eslint.config.mjs
+tsconfig.json
+postcss.config.mjs

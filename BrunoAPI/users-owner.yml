@@ -1,0 +1,25 @@
+info:
+  name: users/owner
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{base_url}}/users/owner"
+  body:
+    type: json
+    data: |-
+      {
+        "username": "mewcher",
+        "password": "P@ssw0rd",
+        "email": "porsis2019@gmail.com"
+      }
+  auth:
+    type: bearer
+    token: "{{jwt_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

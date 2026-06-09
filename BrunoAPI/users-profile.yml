@@ -1,0 +1,26 @@
+info:
+  name: users/profile
+  type: http
+  seq: 14
+
+http:
+  method: PATCH
+  url: "{{base_url}}/users/profile"
+  body:
+    type: json
+    data: |-
+      {
+        "username": "",
+        "email": "",
+        "password": "",
+        "currentPassword": ""
+      }
+  auth:
+    type: bearer
+    token: "{{jwt_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

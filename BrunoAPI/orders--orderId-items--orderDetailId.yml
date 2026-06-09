@@ -1,0 +1,24 @@
+info:
+  name: orders/:orderId/items/:orderDetailId
+  type: http
+  seq: 11
+
+http:
+  method: DELETE
+  url: "{{base_url}}/orders//:orderId/items//:orderDetailId"
+  params:
+    - name: orderDetailId
+      value: bc38259f-1c30-4dc1-bc71-4b0febd315f9
+      type: path
+    - name: orderId
+      value: e3a18793-9e97-44a8-8b98-0d49e44e2d7a
+      type: path
+  auth:
+    type: bearer
+    token: "{{jwt_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

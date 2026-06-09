@@ -1,0 +1,28 @@
+info:
+  name: products
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{base_url}}/products"
+  body:
+    type: json
+    data: |-
+      {
+        "merchantId": "9288e33a-49b4-4e92-80fc-dd604d95b115",
+        "name": "โอวัลติน 250ml",
+        "unitType": "กล่อง",
+        "basePrice": 7,
+        "salePrice": 17,
+        "wholesalePrice": 12
+      }
+  auth:
+    type: bearer
+    token: "{{jwt_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
